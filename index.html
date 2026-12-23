@@ -1,192 +1,56 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>夜王战实验室 / 三人模拟器</title>
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>夜王战实验室</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#ecf3fc;background:radial-gradient(ellipse at 25% 6%,#142c48,transparent 45%),#071221;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{width:min(1290px,96%);margin:24px auto 70px}header,section{background:#101f32;border:1px solid #294059;border-radius:16px;overflow:hidden;margin-bottom:17px;padding:22px 26px}header{position:relative;background:linear-gradient(110deg,#122943,#142e4b 60%,#0d1b31);padding:27px 32px}header svg{position:absolute;right:0;top:0;height:100%;max-width:60%;opacity:.95}header div{position:relative}h1,h2,p{margin:0}h1{font:600 33px/1.5 "Microsoft YaHei";letter-spacing:2px;margin:4px 0}h2{font-size:19px}p,small{font-size:14px;color:#aec2d9}em{font:600 12px/1.5 Arial;letter-spacing:2.2px;color:#edca87}strong{color:#f6ce85}b{color:#6de1d1}.grid{display:grid;grid-template-columns:325px minmax(0,1fr);gap:16px}.row,nav,label{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}nav{justify-content:start;margin:16px 0}button,a,select{font:inherit;font-size:14px;background:#172c44;color:#cbdef1;border:1px solid #38516c;padding:6px 13px;border-radius:7px;cursor:pointer;text-decoration:none}button:hover,a:hover,button.on{background:#18464e;color:#9bf6e2;border-color:#5dc1bd}input{accent-color:#66dbc5;cursor:pointer}input[type=range]{width:100%;margin:5px 0 0}input[type=number]{width:60px;background:#091827;color:#f7d092;border:1px solid #466079;border-radius:5px;padding:4px;font:inherit}label{margin-top:12px;color:#d5e3f2}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}td,th{padding:10px 6px;border-bottom:1px solid #293d53}th{font-weight:400;color:#a9bfd7}td:first-child,th:first-child{text-align:left}.sc{overflow:auto}#prob td,#prob th{font-size:13px;padding:6px 2px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.card{background:#0b192b;padding:13px 16px;border:1px solid #273e57;border-radius:10px}.card b{font:600 26px/1.5 Arial;display:block}.card:first-child b{color:#efcb89}.note{font-size:14px;color:#d5e1eb;margin-top:14px;border-left:3px solid #deb66f;background:#192c41;padding:10px 14px}.title{margin-top:15px;font-size:14px;color:#b3c7dc}.bar{display:grid;grid-template-columns:110px 1fr 66px;align-items:center;font-size:14px;padding-top:6px}.track{background:#1c334c;border-radius:8px}.track div{height:8px;background:linear-gradient(90deg,#268780,#70e6cf);border-radius:8px}hr{border:none;border-top:1px solid #2b4058;margin:14px 0}summary{cursor:pointer;color:#f2cd8c}details p{margin-top:9px}#fig{overflow:auto;background:#0a1728;border-radius:12px;margin-top:14px}#fig svg{display:block;width:100%;min-width:920px}#graph:fullscreen{overflow:auto;border-radius:0}#graph:fullscreen #fig{max-height:85vh}#status{font-size:13px;color:#86e0d1}#table td:nth-child(2){color:#78dfcf;font-weight:bold}.tools{display:flex;gap:6px;flex-wrap:wrap}.tools button{padding:5px 10px}
-@media(max-width:970px){.grid{display:block}header svg{opacity:.48}section,header{padding:16px}h1{font-size:24px}.card{padding:10px}.card b{font-size:20px}}@media(max-width:600px){.cards{grid-template-columns:1fr}.card{display:flex;justify-content:space-between;align-items:center}.card small{display:none}header svg{opacity:.22}}
-
-#gear{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}#gear label{margin-top:2px;font-size:14px}#gear input[type=number]{width:75px}#limits{margin:10px 0 14px;background:#0b192b;border:1px solid #344c61;padding:10px 12px;border-radius:8px;font-size:13px}#limits button{padding:2px 7px;margin:3px 4px;font-size:13px}#tabs{margin:10px 0}#tabs button{font-size:13px;padding:4px 10px}#gear input[type=range]{margin:7px 0}button:disabled{opacity:.55}#limits p{font-size:13px}@media(max-width:580px){#gear{grid-template-columns:1fr}}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;background:#071422;color:#e1ecf4;display:grid;grid-template-rows:auto 1fr auto;font:14px "Microsoft YaHei",sans-serif;color-scheme:dark}
+header,footer,#tabs,button{display:flex;align-items:center}
+header,footer{background:#0e2032;padding:0 2vw;gap:18px}
+header{border-bottom:1px solid #284256;height:48px}
+strong{font-size:16px;letter-spacing:1px}
+header span,footer span{color:#a3b7ca;font-size:13px}
+header button{margin-left:auto;font-size:13px;color:#78e1d1;min-height:34px}
+button{font:inherit;border:0;background:none;color:#bccee0;cursor:pointer;white-space:nowrap;justify-content:center}
+button:hover{color:white;background:#1a344b}
+button:focus-visible{outline:2px solid #ffd38a;outline-offset:-3px}
+main{position:relative;min-height:0}
+iframe{border:0;position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+iframe.live{visibility:visible}
+footer{border-top:1px solid #345065;justify-content:space-between;padding-bottom:env(safe-area-inset-bottom)}
+#tabs{overflow:auto;scrollbar-width:thin}
+[role=tab]{font-size:15px;gap:10px;height:52px;padding:0 21px;border-right:1px solid #2b4359;border-top:3px solid transparent}
+[role=tab] b{font:12px monospace;color:#819db9}
+[role=tab][aria-selected=true]{background:#153a46;color:#8dfae7;border-top-color:#63e7cf;font-weight:bold}
+[aria-selected=true] b{color:#63e7cf}
+@media(max-width:980px){footer span{display:none}footer{padding-inline:0}#tabs{width:100%}[role=tab]{flex:1;padding:0 7px}}
+@media(max-width:670px){header{height:43px;gap:6px;padding:0 12px}strong{font-size:14px}header span{font-size:11px}header button{font-size:12px;padding:0 3px}[role=tab]{flex-direction:column;gap:3px;font-size:clamp(11px,3vw,14px);padding:0 1px;height:55px}[role=tab] b{font-size:10px}}
 </style>
-<main><style>.labnav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:12px 0 16px;margin-bottom:12px;border-bottom:1px solid #334859;font:15px 'Microsoft YaHei',sans-serif}.labnav a{color:#bad0de;text-decoration:none;padding:3px 0}.labnav a:hover,.labnav a[aria-current]{color:#68ecd3;text-decoration:underline;text-underline-offset:6px}.labnav small{color:#acc0cf;margin-left:auto}@media(max-width:720px){.labnav{gap:8px 12px;font-size:14px}.labnav small{margin-left:0}main{padding:12px}section{min-width:0}#plot{width:100%}select{max-width:100%}}</style><div role="navigation" class="labnav"><a href="index.html" aria-current="page">三人模拟器</a><a href="curves.html">强化曲线</a><a href="surface.html">攻防曲面</a><a href="damage.html">伤害浮动</a><a href="risk.html">失误率对照</a><small>非官方模拟，参数未经实战校准</small></div><header><svg viewBox="0 0 530 180" preserveAspectRatio="xMaxYMid slice"><defs><radialGradient id="a"><stop stop-color="#ffd98a"/><stop offset=".52" stop-color="#bd8b49"/><stop offset=".6" stop-color="#deae68" stop-opacity=".38"/><stop offset="1" stop-color="#235372" stop-opacity="0"/></radialGradient></defs><circle cx="350" cy="83" r="106" fill="url(#a)"/><circle cx="350" cy="83" r="55" fill="#0c1b30" stroke="#ffde97" stroke-width="2"/><g fill="none" stroke="#e4c788" opacity=".46"><circle cx="350" cy="83" r="74"/><circle cx="350" cy="83" r="82" stroke-dasharray="1 5"/><path d="M350 0V170M135 83H540M344 80L350 49L356 80L350 117Z"/></g><path fill="#204567" d="M0 180L124 103 189 133 215 91 242 113 250 96 341 155 418 106 449 121 499 65 530 90V180Z"/><path fill="#0a1b30" d="M0 180L131 126 204 163 254 123 356 168 395 143 422 149 507 97 530 90V180Z"/></svg><div><em>NIGHTREIGN　 /　 COMBAT LAB　 01</em><h1>夜王战 · 三人协作实验</h1><p>一次失误，何时应该喝药？　假设模型 · 非游戏实测</p></div></header>
-<div class=grid><section><div class=row><h2>概率设置</h2><button id=reset>重置</button></div><p>前两项按三人站立时每人每 5 秒设置。</p><div id=inputs></div><hr><div class=row>无伤概率 <strong id=safe></strong></div><p class=title>每人每 5 秒 · 直接受击分布</p><table id=prob></table><hr><p>同救波及只在两人同时靠近、仅一人直接受击时判定。波及伤害同档。</p><div class=tools style="margin:14px 0"><button id=run>模拟 10 万局</button><button id=csv>导出数据</button></div><div id=status></div></section>
-<section><div class=row><h2>强化选择与团队收益</h2><a href="#graph">查看状态图 ↓</a></div><nav id=tabs></nav><div id=gear></div><div id=limits></div><div class=cards id=cards></div><div class=sc><table><thead><tr><th>策略</th><th>通关率</th><th>增益（百分点）</th><th>胜局窗数</th><th>全队倒地 / 局</th></tr></thead><tbody id=table></tbody></table></div><p class=title>全队每局平均用药量（瓶）</p><div id=bars></div><div id=note class=note></div><p style="margin-top:12px">仅第一名队员强化。增益按相同策略的未强化组计算。每次调整后自动试算每组 5,000 局，正式对比可选 10 万局。</p></section></div>
-<section><details><summary>计算口径与模型假设　 /　 展开查看</summary><p>默认每五秒个人普通和重大失误各 15%。有 n 人站立时，假设攻击压力均摊，每人每五秒受击概率为 1 − (1 − 普通率 − 重大率)^(3/n)，两档按输入比例分配。</p><p>每窗先结算受击，再决定喝药、救援和输出。开窗有两人站立且救援余量超过一窗时视为双人同救意图。仅一人直接受击时，按同救波及率波及另一人。其余独立判定。三人全部倒地则失败。首两次救援耗时已含接近成本。</p><p>受伤即喝指每窗缺血且有药就喝。半血策略在当前生命不超过一半时喝。动态策略会判断能否通过喝药跨过当前普通或重大伤害阈值，或生命降至 40% 以下；可直接收尾或唯一救援者喝药会错过本窗救援时优先行动。它是启发式策略，未求全局最优。</p><p>每窗至多救一人，余量相同按队员顺序。先分配未喝药者的时间，再分配喝药者剩余半窗。救援中断整窗会重置进度。用药和倒地取全部挑战的队伍均值。失误概率尚未校准，不计格挡、精力与仇恨。</p></details></section>
-<section id=graph><div class=row><h2>三人战斗 · 状态转移与条件概率</h2><div class=tools><select id=strat><option>受伤即喝</option><option>半血及以下</option><option>动态判断</option></select><button id=big>全屏</button><button id=plus>放大</button><button id=minus>缩小</button><button id=save>保存高清图</button></div></div>
-<p>金色为设定与推算概率，青色为当前组模拟频率。不同分母不能直接相乘。点击图面可放大。</p><div id=fig></div>
-<h2 style="margin-top:18px">窗口转移矩阵</h2><p>按窗口开始时的站立人数分组，统计结算后的人数或终局。每行合计约 100%，无样本显示横线。</p><div class=sc><table><thead><tr><th>窗首 → 窗末</th><th>3 人站立</th><th>2 人站立</th><th>1 人站立</th><th>通关</th><th>团灭</th><th>样本窗数</th></tr></thead><tbody id=matrix></tbody></table></div></section></main>
-<script type="text/plain" id="core">
-'use strict';
-// 三人战斗：每窗六个时间单位。所有随机数按试验、窗口和队员固定，供配对比较。
-const builds=[[0,0],[20,0],[0,20],[0,25],[0,30]],policies=['受伤即喝','半血及以下','动态判断'];
-const options={boss:30000,base:800,dmg:600,flasks:5,minor:400,major:1000,risk:.30,splash:.15,seed:20261221};
-function sim(cfg,policy,atk,hp,n,baseline=null,trace=false){
- const c={...options,...cfg},max=[c.base*(100+hp)/100,c.base,c.base],dmg=[c.dmg*(100+atk)/100,c.dmg,c.dmg];
- const tm=[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]],stats={turn:0,alive:0,rev:0,try:0,eligible:0,poss:0,hits:0};const risks=[0,1-Math.pow(1-c.risk,3),1-Math.pow(1-c.risk,1.5),c.risk];
- let wins=0,turns=0,downs=0,used=0,cost=0,ret=0,episodes=0,joined=0,spread=0,resets=0,changed=0,drinkCost=0;
- let log=[],outcomes=new Uint8Array(n);
- const H=[0,0,0],F=[0,0,0],K=[0,0,0],R=[0,0,0],T=[0,0,0],A=[0,0,0],part=[0,0,0],hit=[0,0,0],med=[0,0,0];
- let seed;function rnd(){seed=(seed+0x6D2B79F5)|0;let t=seed;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}
- for(let trial=0;trial<n;trial++){
- let b=c.boss,episode=false;
- for(let i=0;i<3;i++){H[i]=max[i];F[i]=c.flasks;K[i]=R[i]=0}
- for(let w=1;w<=300;w++){
- seed=(c.seed+Math.imul(trial,0x9e3779b1)+Math.imul(w,0x85ebca6b))|0;
- let count=0,target=-1,first=-1,second=-1;
- for(let i=0;i<3;i++){
-  if(H[i]>0){count++;if(first<0)first=i;else second=i}
-  else if(target<0||R[i]<R[target])target=i;
- }
- const p=risks[count];
- // 先锁定救援意图，两人同时靠近才有附加波及风险。时间不足一窗由一人主救。
- const joint=count===2&&R[target]>6;
- if(joint)joined++;
- for(let i=0;i<3;i++){
-  const u=rnd();hit[i]=H[i]>0&&u<p?(u<p*(c.share??.5)?c.major:c.minor):0;
-  part[i]=med[i]=0;T[i]=H[i]>0?6:0;
- }
- stats.turn++;if(joint&&!!hit[first]!==!!hit[second])stats.poss++;
- if(joint&&rnd()<c.splash&&!!hit[first]!==!!hit[second]){hit[first]=hit[second]=hit[first]||hit[second];spread++}
- let up=0,total=0;
- for(let i=0;i<3;i++){
-  if(!T[i])continue;if(hit[i])stats.hits++;
-  H[i]=Math.max(0,H[i]-hit[i]);
-  if(!H[i]){R[i]=[4,6,12][K[i]];T[i]=0;downs++}
-  else {up++;total+=dmg[i]}
- }
- if(up===2&&!episode){episode=true;episodes++}
- if(up<3){
- target=-1;
- for(let i=0;i<3;i++)if(!H[i]&&(target<0||R[i]<R[target]))target=i;
- }
- for(let i=0;i<3;i++){
-  if(!T[i]||H[i]>=max[i]||!F[i])continue;
-  stats.eligible++;const h=H[i],after=Math.min(max[i],h+.6*max[i]);
-  // 状态反馈启发式：能直接收尾先输出，优先越过伤害阈值；危急救援避免因喝药使本窗无法完成。
-  const cross=(h<=c.minor&&after>c.minor)||(h<=c.major&&after>c.major);
-  const urgent=up===1&&R[target]>3&&R[target]<=6;
-  const drink=policy===0?true:policy===1?h<=max[i]/2:b>total&&!urgent&&(cross||h<=max[i]*.4);
-  if(drink){med[i]=1;F[i]--;used++;T[i]-=3;H[i]=after;drinkCost+=dmg[i]/2}
- }
- // 同一窗仅救一人，优先连续救援，主救者可在喝药后由队友接手。
- stats.alive+=up;let rescued=-1;
- if(target>=0&&up){stats.try++;
-  for(let pass=0;pass<2;pass++)for(let i=0;i<3;i++){
-   if(!T[i]||med[i]!==pass)continue;
-   const t=Math.min(T[i],R[target]);T[i]-=t;R[target]-=t;part[i]=t;cost+=t/6;
-  }
-  if(!R[target])rescued=target;
-  for(let i=0;i<3;i++)if(!H[i]&&(i!==target||!part.some(Boolean))){
-    const full=[4,6,12][K[i]];if(R[i]<full)resets++;R[i]=full;
-  }
- }
- let dealt=0;
- for(let i=0;i<3;i++)dealt+=T[i]*dmg[i]/6;
- b=Math.max(0,b-dealt);
- if(rescued>=0){stats.rev++;K[rescued]=Math.min(2,K[rescued]+1);H[rescued]=max[rescued]/2;up++}
- if(episode&&up===3){ret++;episode=false}
- tm[3-count][!up?4:!b?3:3-up]++;if(trace&&trial===0)log.push([w,b,H.join('/'),F.join('/'),hit.join('/'),med.join('/'),part.join('/'),rescued+1,dealt]);
- if(!up||!b){if(!b){wins++;turns+=w;outcomes[trial]=1}break}
- if(w===300)throw Error('未终止')
- }
- if(baseline&&outcomes[trial]!==baseline[trial])changed++;
- }
- const win=wins/n,diff=baseline?win-baseline.mean:0;
- outcomes.mean=win;
- return {tm,stats,win,diff,ci:1.96*Math.sqrt(Math.max(0,changed/n-diff*diff)/n),turns:wins?turns/wins:0,downs:downs/n,used:used/n,cost:cost/n,drinkCost:drinkCost/n,ret:episodes?ret/episodes:null,episodes,joined,spread,resets,outcomes,log}
+<header><strong>夜王战实验室</strong><span>非官方模拟，仅供数值研究</span><button id="share">复制本页链接</button></header>
+<main></main>
+<footer><div id="tabs" role="tablist" aria-label="实验工作表"></div><span>各表独立计算，切换保留当前设置</span></footer>
+<script>
+const sheets={simulator:'三人模拟器',curves:'强化曲线',surface:'攻防曲面',damage:'伤害浮动',risk:'失误率对照'};
+const keys=Object.keys(sheets),tabs=document.querySelector('#tabs'),main=document.querySelector('main'),share=document.querySelector('#share');
+for(const [i,k] of keys.entries()){
+ const btn=document.createElement('button'),f=document.createElement('iframe');
+ btn.id='tab-'+k;btn.role='tab';btn.innerHTML='<b aria-hidden="true">0'+(i+1)+'</b>'+sheets[k];
+ btn.setAttribute('aria-controls','sheet-'+k);
+ f.id='sheet-'+k;f.title=sheets[k];f.role='tabpanel';f.setAttribute('aria-labelledby',btn.id);f.allowFullscreen=true;
+ tabs.append(btn);main.append(f);
+ btn.onclick=()=>{location.hash=k};
+ btn.onkeydown=e=>{const n={ArrowLeft:(i+4)%5,ArrowRight:(i+1)%5,Home:0,End:4}[e.key];if(n!==undefined){e.preventDefault();tabs.children[n].focus();location.hash=keys[n]}}
 }
-function run(c,n){
- return policies.map((_,i)=>{let base;return (c.custom?builds.concat([c.custom]):builds).map(([atk,hp])=>{let x=sim(c,i,atk,hp,n,base);if(!base)base=x.outcomes;delete x.outcomes;return x})})
+function openSheet(){
+ let name=location.hash.slice(1),id=Math.max(0,keys.indexOf(name));
+ document.title=sheets[keys[id]]+' / 夜王战实验室';
+ keys.forEach((k,i)=>{
+ const on=i===id,b=tabs.children[i],f=main.children[i];
+ b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;f.inert=!on;f.classList.toggle('live',on);
+ if(on&&!f.hasAttribute('src'))f.src=k+'.html?v=2';
+ });
 }
-
-</script><script>
-const initial=[[{"tm":[[1280824,134303,54450,10937,9125],[108815,94623,57559,436,28156],[0,60663,18796,28,51318]],"stats":{"turn":1910033,"alive":4147760,"rev":765225,"try":1000283,"eligible":1001193,"poss":53582,"hits":1674135},"win":0.11401,"diff":0,"ci":0,"turns":27.511007806332778,"downs":10.3114,"used":10.01193,"cost":10.287588333294073,"drinkCost":3003.579,"ret":0.9670296128018574,"episodes":599538,"joined":110277,"spread":7940,"resets":1507,"log":[]},{"tm":[[1259399,132520,52223,13605,8795],[107143,93589,56530,571,27533],[0,59257,18450,44,49452]],"stats":{"turn":1879111,"alive":4087698,"rev":752342,"try":982461,"eligible":995766,"poss":52296,"hits":1647234},"win":0.1422,"diff":0.028189999999999993,"ci":0.0010258746331508542,"turns":26.127426160337553,"downs":10.09863,"used":9.95766,"cost":10.041113333295751,"drinkCost":3188.4594,"ret":0.9669114589609424,"episodes":589207,"joined":107662,"spread":7736,"resets":1500,"log":[]},{"tm":[[1401295,135887,59078,16425,9055],[120445,92458,54309,492,23774],[0,63133,16135,29,50225]],"stats":{"turn":2042740,"alive":4518989,"rev":809418,"try":1047611,"eligible":1071147,"poss":53818,"hits":1793989},"win":0.16946,"diff":0.05545,"ci":0.0014405039634655644,"turns":28.362799480703412,"downs":10.58709,"used":10.71147,"cost":11.046171666637852,"drinkCost":3213.441,"ret":0.9715399622228357,"episodes":644834,"joined":110632,"spread":7913,"resets":1739,"log":[]},{"tm":[[1401295,135887,59078,16425,9055],[120445,92458,54309,492,23774],[0,63133,16135,29,50225]],"stats":{"turn":2042740,"alive":4518989,"rev":809418,"try":1047611,"eligible":1071147,"poss":53818,"hits":1793989},"win":0.16946,"diff":0.05545,"ci":0.0014405039634655644,"turns":28.362799480703412,"downs":10.58709,"used":10.71147,"cost":11.046171666637852,"drinkCost":3213.441,"ret":0.9715399622228357,"episodes":644834,"joined":110632,"spread":7913,"resets":1739,"log":[]},{"tm":[[1736972,136615,59795,28023,7432],[131865,82997,52056,694,19968],[0,67968,13368,52,43831]],"stats":{"turn":2381636,"alive":5510468,"rev":882508,"try":1116165,"eligible":1287803,"poss":59920,"hits":2101573},"win":0.28769,"diff":0.17368,"ci":0.0023890724342224535,"turns":27.219576627620008,"downs":10.96422,"used":12.87803,"cost":12.410101666663842,"drinkCost":3863.409,"ret":0.9810212236378755,"episodes":716748,"joined":123673,"spread":8925,"resets":1541,"log":[]}],[{"tm":[[1280824,134303,54450,10937,9125],[108815,94623,57559,436,28156],[0,60663,18796,28,51318]],"stats":{"turn":1910033,"alive":4147760,"rev":765225,"try":1000283,"eligible":1001193,"poss":53582,"hits":1674135},"win":0.11401,"diff":0,"ci":0,"turns":27.511007806332778,"downs":10.3114,"used":10.01193,"cost":10.287588333294073,"drinkCost":3003.579,"ret":0.9670296128018574,"episodes":599538,"joined":110277,"spread":7940,"resets":1507,"log":[]},{"tm":[[1259399,132520,52223,13605,8795],[107143,93589,56530,571,27533],[0,59257,18450,44,49452]],"stats":{"turn":1879111,"alive":4087698,"rev":752342,"try":982461,"eligible":995766,"poss":52296,"hits":1647234},"win":0.1422,"diff":0.028189999999999993,"ci":0.0010258746331508542,"turns":26.127426160337553,"downs":10.09863,"used":9.95766,"cost":10.041113333295751,"drinkCost":3188.4594,"ret":0.9669114589609424,"episodes":589207,"joined":107662,"spread":7736,"resets":1500,"log":[]},{"tm":[[1411034,139661,55171,17726,8718],[121276,102672,55338,753,24364],[0,62070,18790,49,48390]],"stats":{"turn":2066012,"alive":4574551,"rev":815871,"try":1061484,"eligible":1660123,"poss":55788,"hits":1814425},"win":0.18528,"diff":0.07127,"ci":0.0016600006729015505,"turns":28.115986614853195,"downs":10.60484,"used":10.03552,"cost":11.12710833330615,"drinkCost":3010.656,"ret":0.9692447401463168,"episodes":647499,"joined":114873,"spread":8205,"resets":1478,"log":[]},{"tm":[[1411011,139634,55169,17718,8713],[121234,102729,55353,757,24380],[0,62090,18771,52,48380]],"stats":{"turn":2065991,"alive":4574463,"rev":815846,"try":1061486,"eligible":1616000,"poss":55802,"hits":1814412},"win":0.18527,"diff":0.07125999999999999,"ci":0.0016603642577333445,"turns":28.113132185459058,"downs":10.60471,"used":10.03369,"cost":11.126868333306163,"drinkCost":3010.107,"ret":0.9692093842185738,"episodes":647470,"joined":114886,"spread":8209,"resets":1477,"log":[]},{"tm":[[1620832,140024,55833,26196,7575],[129628,96610,54731,955,21135],[0,66425,19161,69,44070]],"stats":{"turn":2283244,"alive":5206199,"rev":862443,"try":1110660,"eligible":1917303,"poss":58259,"hits":2010796},"win":0.2722,"diff":0.15819,"ci":0.002293668374578679,"turns":27.595334313005143,"downs":10.81024,"used":11.47118,"cost":11.956368333322443,"drinkCost":3441.354,"ret":0.9767204872972357,"episodes":693786,"joined":120134,"spread":8631,"resets":1698,"log":[]}],[{"tm":[[1311038,157564,37737,11868,9408],[116577,136432,40948,15,39001],[0,38977,15776,0,39708]],"stats":{"turn":1955049,"alive":4262775,"rev":816094,"try":1025200,"eligible":1067240,"poss":63811,"hits":1721890},"win":0.11883,"diff":0,"ci":0,"turns":27.496844231254734,"downs":10.80477,"used":9.95703,"cost":10.928016666634626,"drinkCost":2987.109,"ret":0.9655478772723896,"episodes":619062,"joined":131360,"spread":9473,"resets":2214,"log":[]},{"tm":[[1289001,155471,35522,14744,9073],[114810,134906,39889,21,38290],[0,37539,15524,0,37872]],"stats":{"turn":1922662,"alive":4199875,"rev":802596,"try":1006376,"eligible":1061736,"poss":62358,"hits":1693740},"win":0.14765,"diff":0.02882,"ci":0.0010636392444628958,"turns":26.111005756857434,"downs":10.58325,"used":9.88384,"cost":10.670928333295489,"drinkCost":3164.3748,"ret":0.9655952823149265,"episodes":608434,"joined":128399,"spread":9240,"resets":2198,"log":[]},{"tm":[[1478352,163356,42482,21078,9092],[136008,130601,41571,22,31434],[0,45679,15161,0,38374]],"stats":{"turn":2153210,"alive":4797542,"rev":887287,"try":1105777,"eligible":2164617,"poss":66238,"hits":1899516},"win":0.211,"diff":0.09216999999999999,"ci":0.0018331469480916142,"turns":28.118009478672985,"downs":11.24024,"used":9.37972,"cost":12.17215499999247,"drinkCost":2813.916,"ret":0.9716230529731179,"episodes":686367,"joined":136703,"spread":9827,"resets":1653,"log":[]},{"tm":[[1478809,163302,42473,21120,9083],[135978,130606,41594,23,31414],[0,45707,15165,0,38360]],"stats":{"turn":2153634,"alive":4798710,"rev":887506,"try":1105967,"eligible":2141919,"poss":66234,"hits":1899900},"win":0.21143,"diff":0.0926,"ci":0.0018366072252498625,"turns":28.120749184127135,"downs":11.24113,"used":9.37527,"cost":12.176121666659238,"drinkCost":2812.581,"ret":0.9716622070996696,"episodes":686539,"joined":136743,"spread":9818,"resets":1647,"log":[]},{"tm":[[1753502,156260,43139,29410,7411],[136220,114548,41495,88,25498],[0,47041,11190,0,37593]],"stats":{"turn":2403395,"alive":5577835,"rev":911249,"try":1125201,"eligible":1332656,"poss":67455,"hits":2127139},"win":0.29498,"diff":0.17615000000000003,"ci":0.0024011494153509064,"turns":27.18709743033426,"downs":11.22853,"used":12.729,"cost":12.806640000003693,"drinkCost":3818.7,"ret":0.9801984563283099,"episodes":725802,"joined":139031,"spread":10164,"resets":2121,"log":[]}]];
-const $=k=>document.getElementById(k),pc=(a,b=1,d=2)=>b?(100*a/b).toFixed(d)+'%':'—',names=['未强化','攻击 +20%','生命 +20%','生命 +25%','生命 +30%'],pol=['受伤即喝','半血及以下','动态判断'];let cfg=[15,15,15],idx=2,zoom=1,n=100000,results=initial,worker,timer;
-function graph(){
-const mode=$('strat').selectedIndex,x=results[mode][idx],s=x.stats, [l,h,sp]=cfg;
-const gold='#fbd48d',green='#6ce4ce',white='#ecf5ff',muted='#b3cbe1';
-let svg='<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="1040" viewBox="0 0 1260 1040" style="height:auto;font-family:Microsoft YaHei,sans-serif"><rect width="1260" height="1040" fill="#091829"/><defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#7493ae" d="M0 0L6 3L0 6Z"/></marker></defs>';
-function txt(x,y,t,c=white,z=20){svg+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+z+'" text-anchor="middle">'+t+'</text>'}
-function line(d){svg+='<path d="'+d+'" stroke="#7493ae" fill="none" stroke-width="2" marker-end="url(#ar)"/>'}
-function box(x,y,w,t,u,col=green){svg+='<rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="78" rx="10" fill="#132b42" stroke="'+col+'" stroke-opacity=".56"/>';txt(x,y+31,t,white,21);txt(x,y+60,u,col,18)}
-txt(630,40,'夜王战　 /　'+names[idx]+'　 ·　'+pol[mode]+'　 ·　每组 '+n.toLocaleString()+' 局',gold,24);
-txt(630,75,'01　每窗 5 秒，按站立人数抽取每人的直接受击结果',muted);
-[3,2,1].forEach((num,k)=>{const q=risks(num),a=245+385*k;box(a,100,359,num+' 人站立　无伤 '+pc(1-q[0]-q[1]),'普通 '+pc(q[0])+'　重大 '+pc(q[1]),gold);line('M'+a+' 178 V207 H630 V229')});
-box(630,229,985,'双人同救且仅一人受击　 ·　 同档波及 '+sp+'%　 /　 不波及 '+(100-sp)+'%','普通扣 '+gear[0]+'　 ·　 重大扣 '+gear[1]+'　 ·　 伤害达到当前血量即倒地',gold);
-line('M630 307 V332 H350 V357');line('M630 332 H924 V357');
-box(350,357,499,'受击后存活 '+pc(s.hits-x.downs*n,s.hits),'以所有受击人次为分母（含波及）');
-box(924,357,499,'受击后倒地 '+pc(x.downs*n,s.hits),'无人站立即团灭，否则进入救援队列');
-txt(630,481,'02　所有站立者决定是否喝药（含本窗无伤者），随后优先救援剩余耗时最短者',muted);
-box(350,507,499,'喝药 '+pc(x.used*n,s.eligible)+'　 /　 留药 '+pc(s.eligible-x.used*n,s.eligible),'仅统计缺血且有药者 · 喝药占半窗，回复 60%');
-box(924,507,499,'需要救援 '+pc(s.try,s.turn)+'　 /　 当窗救起 '+pc(s.rev,s.try),'前者按全部窗口，后者按有队友施救的窗口');
-line('M350 435 V452');line('M924 435 V452');line('M350 585 V613 H630 V636');line('M924 585 V613 H630 V636');
-box(630,636,1020,'首次救援 ⅔ 窗　 ·　 第二次 1 窗　 ·　 第三次起 2 窗　 ·　 支持换人和合救','获救恢复 50% 生命，下窗行动。整窗无人施救会清空进度。余下时间用于输出。',gold);
-line('M630 714 V762');txt(630,749,'',white);
-box(630,762,970,'03　每窗结算　 ·　 强化前每人每窗 600 点，按剩余时间折算','以全部 '+s.turn.toLocaleString()+' 个窗口为分母，窗口末分为以下三种结果');
-[240,630,1020].forEach(a=>line('M630 840 V866 H'+a+' V889'));
-box(240,889,345,'通关 '+pc(x.win*n,s.turn,3),'夜王生命归零');box(630,889,345,'继续 '+pc(s.turn-n,s.turn,3),'保留血量、药量和救援记录');box(1020,889,345,'团灭 '+pc((1-x.win)*n,s.turn,3),'三名队员全部倒地');
-line('M457 930 H24 V138 H65');txt(630,1012,'每局通关率 '+pc(x.win)+'　｜　每局团灭率 '+pc(1-x.win)+'　｜　假设模拟，非实测',muted);
-$('fig').innerHTML=svg+'</svg>';$('fig').firstChild.style.width=zoom*100+'%';
-$('matrix').innerHTML=x.tm.map((r,i)=>{let sum=r.reduce((a,b)=>a+b,0);return '<tr><td>'+(3-i)+' 人站立</td>'+r.map(v=>'<td>'+pc(v,sum,3)+'</td>').join('')+'<td>'+sum.toLocaleString()+'</td></tr>'}).join('');
-}
-function risks(k){let t=cfg[0]+cfg[1],p=t?1-Math.pow(1-t/100,3/k):0;return [p*cfg[0]/(t||1),p*cfg[1]/(t||1)]}
-function lock(x){for(const e of document.querySelectorAll('#tabs button,#strat,#save,#csv'))e.disabled=x}function draw(){lock(false);
-const r=results.map(row=>row[idx]);[...$('tabs').children].forEach((e,i)=>e.className=i===idx?'on':'');
-$('cards').innerHTML=r.map((x,i)=>'<div class=card>'+pol[i]+'<b>'+pc(x.win,1,3)+'</b><small>全队每局耗药 '+x.used.toFixed(2)+'</small></div>').join('');
-$('table').innerHTML=r.map((x,i)=>'<tr><td>'+pol[i]+'</td><td>'+pc(x.win,1,3)+'</td><td>'+(100*x.diff).toFixed(3)+' ± '+(100*x.ci).toFixed(3)+'</td><td>'+(x.win?x.turns.toFixed(2):'—')+'</td><td>'+x.downs.toFixed(2)+'</td></tr>').join('');
-$('bars').innerHTML=r.map((x,i)=>'<div class=bar>'+pol[i]+'<div class=track><div style="width:'+x.used/15*100+'%"></div></div>　'+x.used.toFixed(2)+'</div>').join('');
-$('note').innerHTML='单人倒地后恢复三人战斗的比例　<b>'+r.map(x=>x.ret===null?'—':pc(x.ret)).join('　/　')+'</b><br>按上方策略顺序排列。80% 仅作经验参照。增益误差为配对模拟的近似 95% 区间半宽。';
-$('status').textContent='每组 '+n.toLocaleString()+' 局 · 已完成';$('csv').disabled=false;graph()
-}
-function controls(){limits();
- $('safe').textContent=(100-cfg[0]-cfg[1])+'%';
- $('prob').innerHTML='<tr><th>站立</th><th>无伤</th><th>普通</th><th>重大</th></tr>'+[3,2,1].map(k=>{let [a,b]=risks(k);return '<tr><td>'+k+' 人</td><td>'+pc(1-a-b)+'</td><td>'+pc(a)+'</td><td>'+pc(b)+'</td></tr>'}).join('')
-}
-let ver=0;
-function calculate(size){
- const v=++ver;clearTimeout(timer);if(worker)worker.terminate();controls();lock(true);$('status').textContent='计算中 · 结果暂为上次数据';
- if(cfg.join()==='15,15,15'&&gear[0]===400&&gear[1]===1000&&idx<5){n=100000;results=initial;draw();return}
- timer=setTimeout(()=>{
- const url=URL.createObjectURL(new Blob([$('core').textContent+'\nself.onmessage=e=>postMessage(run(e.data.c,e.data.n))'],{type:'text/javascript'}));worker=new Worker(url);URL.revokeObjectURL(url);
- worker.onmessage=e=>{if(ver===v){n=size;results=e.data;draw();worker.terminate()}};
- worker.onerror=()=>{$('status').textContent='计算失败，试试降低受击率或重置参数'};
- worker.postMessage({c:{risk:(cfg[0]+cfg[1])/100,share:cfg[1]/(cfg[0]+cfg[1]||1),minor:gear[0],major:gear[1],custom:idx===5?gear.slice(2):null,splash:cfg[2]/100},n:size})
- },150)
-}
-;['普通失误','重大失误','双人救援波及'].forEach((name,i)=>{
- $('inputs').insertAdjacentHTML('beforeend','<label>'+name+'<span><input type=number min=0 max=100 id="v'+i+'" value=15> %</span></label><input type=range aria-label="'+name+'" id="p'+i+'" min=0 max=100 value=15>');
- function set(v){cfg[i]=Math.max(0,Math.min(i===2?100:100-cfg[1-i],Math.round(+v)));$('p'+i).value=$('v'+i).value=cfg[i];calculate(5000)}
- $('p'+i).oninput=e=>set(e.target.value);$('v'+i).onchange=e=>set(e.target.value)
-});
-names.forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{idx=i;gear[2]=presets[i][0];gear[3]=presets[i][1];limits();draw()};$('tabs').append(b)});
-$('reset').onclick=()=>{cfg=[15,15,15];gear=[400,1000,0,20];idx=2;$('inputs').querySelectorAll('input').forEach(e=>e.value=15);calculate(100000)};
-$('run').onclick=()=>calculate(100000);$('strat').onchange=graph;$('big').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('graph').requestFullscreen();
-$('plus').onclick=()=>{zoom=Math.min(3,zoom+.25);graph()};$('minus').onclick=()=>{zoom=Math.max(1,zoom-.25);graph()};$('fig').onclick=()=>{zoom=zoom===1?1.5:1;graph()};
-function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-$('csv').onclick=()=>{let r=['普通%,重大%,波及%,普通扣血,重大扣血,每组局数,强化,策略,通关率%,增益百分点,误差半宽,用药,倒地,三人恢复率%'];results.forEach((row,i)=>row.forEach((x,j)=>r.push([...cfg,gear[0],gear[1],n,names[j],pol[i],x.win*100,x.diff*100,x.ci*100,x.used,x.downs,x.ret===null?'':x.ret*100].join(','))));download(new Blob(['\ufeff'+r.join('\r\n')]),'三人战斗试算.csv')};
-$('save').onclick=()=>{const svg=$('fig').firstChild.cloneNode(true);svg.removeAttribute('style');const img=new Image;img.onload=()=>{const cv=document.createElement('canvas');cv.width=2520;cv.height=2080;cv.getContext('2d').drawImage(img,0,0,2520,2080);cv.toBlob(blob=>download(blob,'战斗状态图.png'))};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML)};
-
-let gear=[400,1000,0,20];const presets=[[0,0],[20,0],[0,20],[0,25],[0,30]];
-function edit(i,v){
- const lo=i<2?1:0,hi=i<2?3000:300;
- gear[i]=Math.min(hi,Math.max(lo,Math.round(Number(v)||0)));
- if(i>=2){idx=presets.findIndex(x=>x[0]===gear[2]&&x[1]===gear[3]);if(idx<0)idx=5}
- calculate(5000)
-}
-;['普通失误扣血','重大失误扣血','个人攻击加成','个人生命加成'].forEach((lab,i)=>{
- const attrs=' min="'+(i<2?1:0)+'" max="'+(i<2?3000:300)+'" step="1"';
- $('gear').insertAdjacentHTML('beforeend','<div><label>'+lab+'<span><input type=number id="gn'+i+'"'+attrs+'> '+(i<2?'点':'%')+'</span></label><input type=range aria-label="'+lab+'" id="gr'+i+'"'+attrs+'></div>');
- $('gn'+i).onchange=e=>edit(i,e.target.value);$('gr'+i).oninput=e=>edit(i,e.target.value)
-});
-function limits(){
- gear.forEach((v,i)=>{$('gn'+i).value=$('gr'+i).value=v});
- const [l,h,a,z]=gear,H=800+8*z,D=600+6*a,cut=Math.ceil(30000/(1200+D));
- names[5]='攻击 +'+a+'% / 生命 +'+z+'%';
- function label(t,d){let min=Math.max(0,Math.floor(d/8)-99);return t+' '+(min>300?'超出范围':'<button onclick="edit(3,'+min+')">+'+min+'%</button>')}
- const step=Math.ceil((30000/(cut-1)-1800)/6-1e-9);
- $('limits').innerHTML='<b>满血 '+H+'　·　单人每窗 '+D+'</b>　重大失误后 '+(H>h?'剩 '+(H-h)+' 血':'倒地')+'　·　全队持续输出 '+cut+' 窗'+
- '<p>最低存活加成　'+label('一次普通',l)+label('连续两次普通',2*l)+label('一次重大',h)+'</p>'+
- '<p>重大伤害等于满血的临界加成 '+Number((h/8-100).toFixed(3))+'%，相等仍倒地。'+(step<=300?'少打一窗的最低攻击加成 <button onclick="edit(2,'+step+')">+'+step+'%</button>':'当前攻击范围内无法再少打一窗。')+'</p>'+
- (l>h?'<strong>当前普通伤害高于重大伤害，按输入值计算。</strong>':'');
-}
-controls();draw();
+onhashchange=openSheet;openSheet();
+share.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);share.innerText='链接已复制';setTimeout(()=>share.innerText='复制本页链接',1700)}catch{prompt('复制当前工作表链接',location.href)}};
 </script></html>
-
-
